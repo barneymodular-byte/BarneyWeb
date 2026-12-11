@@ -37,8 +37,9 @@
     <a href="#inicio" class="brand"><img src="img/logo-64.png" alt="" width="26" height="26"> Barney</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span></button>
     <nav class="menu" id="menu" aria-label="Principal">
+      <a href="descargar.html" class="download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Descargar</a>
       <a href="#como">Cómo funciona</a>
-      <a href="#capacidades">Capacidades</a>
+      <a href="capacidades.html">Capacidades</a>
       <a href="#faq">Preguntas</a>
       <a href="#novedades" class="cta">Novedades</a>
     </nav>
@@ -182,6 +183,7 @@
           </ul>
         </div>
       </div>
+      <p class="more reveal"><a class="link" href="capacidades.html">Ver todas las capacidades de Barney →</a></p>
     </div>
   </section>
 
@@ -219,7 +221,7 @@
       </div>
       <div class="faq reveal">
         <details><summary>¿Qué es Barney?</summary><p>Un asistente de escritorio creado como proyecto intermodular de SMR. Controla el ordenador mediante voz, texto y gestos.</p></details>
-        <details><summary>¿Con qué está hecho?</summary><p>Es una aplicación de escritorio programada en Python, con la interfaz hecha en PySide6. La voz se transcribe con Whisper a través de la API de Groq, y las órdenes las interpreta y ejecuta la API de Claude.</p></details>
+        <details><summary>¿Con qué está hecho?</summary><p>Es una aplicación de escritorio programada en Python, con la interfaz hecha en PySide6. Un script de Whisper incluido en la aplicación envía tu voz a la API de Groq, que la transcribe; después, las órdenes las interpreta y ejecuta la API de Claude.</p></details>
         <details><summary>¿Qué permisos necesita?</summary><p>Antes de usar Barney tienes que darle los permisos que necesite para trabajar en tu equipo. Solo podrá hacer lo que le hayas permitido, y nunca usa permisos de administrador.</p></details>
         <details><summary>¿Necesita internet?</summary><p>Sí. La transcripción de la voz (Whisper, mediante la API de Groq) y la inteligencia artificial que ejecuta las órdenes (la API de Claude) funcionan online.</p></details>
         <details><summary>¿Es seguro?</summary><p>Barney solo actúa con los permisos que le das, no usa privilegios de administrador y pide confirmación por voz antes de acciones peligrosas. Las claves de las API nunca van dentro del código.</p></details>

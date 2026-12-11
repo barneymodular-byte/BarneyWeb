@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capacidades · Barney</title>
+<meta name="description" content="Todo lo que puede hacer Barney: cómo le hablas, qué tareas hace en tu ordenador y cómo te mantiene en control.">
+<meta name="theme-color" content="#0d1030">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Capacidades de Barney">
+<meta property="og:description" content="Lo que puede hacer el asistente de escritorio que se controla con la voz.">
+<meta property="og:image" content="img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/logo-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+
+<script>document.documentElement.classList.add('js')</script>
+<script src="js/novedades.js" defer></script>
+<script src="js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand"><img src="img/logo-64.png" alt="" width="26" height="26"> Barney</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span></button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="descargar.html" class="download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Descargar</a>
+      <a href="index.html#como">Cómo funciona</a>
+      <a href="capacidades.html" aria-current="page">Capacidades</a>
+      <a href="index.html#faq">Preguntas</a>
+      <a href="index.html#novedades" class="cta">Novedades</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="page-hero" id="inicio">
+    <div class="wrap">
+      <span class="label">Capacidades</span>
+      <h1>Todo lo que <em>Barney</em> puede hacer por ti</h1>
+      <p>Barney es un asistente de escritorio pensado para todo el mundo, desde adolescentes hasta personas mayores. Tú le dices lo que necesitas y la inteligencia artificial de Claude se encarga de hacerlo en tu ordenador.</p>
+      <div class="actions">
+        <a href="descargar.html" class="btn">Descargar Barney</a>
+        <a href="index.html#como" class="link">Cómo funciona ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 · CÓMO LE HABLAS -->
+  <section>
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="label">01 — Cómo le hablas</span>
+        <div>
+          <h2>Elige la forma <em>que prefieras</em></h2>
+          <p>Cada persona se comunica de una manera. Barney se adapta a la tuya.</p>
+        </div>
+      </div>
+      <div class="cards reveal">
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+          <h3>Voz</h3>
+          <p>Usa el micrófono y habla con normalidad. Whisper transcribe lo que dices a través de la API de Groq.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg></div>
+          <h3>Texto</h3>
+          <p>Escribe cuando no puedas o no quieras hablar: en clase, en el trabajo o cuando hay ruido.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+          <h3>Gestos</h3>
+          <p>Controla el equipo con la cámara, sin tocar el teclado ni el ratón.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · QUÉ PUEDE HACER -->
+  <section>
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="label">02 — Qué puede hacer</span>
+        <div>
+          <h2>Tareas del día a día, <em>sin complicaciones</em></h2>
+          <p>Algunos ejemplos de lo que puedes pedirle. Claude entiende la orden, la divide en pasos si hace falta y la lleva a cabo.</p>
+        </div>
+      </div>
+      <div class="cards two reveal">
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.3-4.3"/></svg></div>
+          <h3>Buscar y leer</h3>
+          <p>Busca noticias, información en internet o archivos de tu ordenador, y te los puede leer en voz alta.</p>
+          <p class="try"><span>Prueba a decir</span>«Busca las noticias de hoy y léemelas en voz alta.»</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg></div>
+          <h3>Abrir y manejar aplicaciones</h3>
+          <p>Abre programas y trabaja con varias aplicaciones a la vez, en una sola orden.</p>
+          <p class="try"><span>Prueba a decir</span>«Abre el navegador y el bloc de notas.»</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></div>
+          <h3>Navegar y poner vídeos</h3>
+          <p>Abre el navegador, busca lo que le pidas y lo pone en pantalla.</p>
+          <p class="try"><span>Prueba a decir</span>«Pon un vídeo de recetas fáciles.»</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></div>
+          <h3>Escribir y dictar</h3>
+          <p>Redacta textos por ti o escribe lo que le dictas, sin tener que teclear.</p>
+          <p class="try"><span>Prueba a decir</span>«Escribe en el bloc de notas la lista de la compra.»</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · CONTROL Y SEGURIDAD -->
+  <section>
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="label">03 — Control y seguridad</span>
+        <div>
+          <h2>Tú tienes <em>el control</em></h2>
+          <p>Barney trabaja en tu equipo, así que la seguridad está pensada desde el principio.</p>
+        </div>
+      </div>
+      <ul class="checks reveal">
+        <li><b>Tú das los permisos</b><span>Antes de usarlo decides a qué puede acceder. Barney no va más allá.</span></li>
+        <li><b>Confirmación por voz</b><span>Las acciones peligrosas piden tu visto bueno antes de hacerse.</span></li>
+        <li><b>Sin administrador</b><span>Funciona sin permisos de administrador en el equipo.</span></li>
+        <li><b>Claves protegidas</b><span>Las claves de las API nunca van dentro del código de la aplicación.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 04 · POR DENTRO -->
+  <section>
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="label">04 — Por dentro</span>
+        <div>
+          <h2>La tecnología <em>detrás de Barney</em></h2>
+        </div>
+      </div>
+      <div class="cards reveal">
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg></div>
+          <h3>Python + PySide6</h3>
+          <p>La aplicación de escritorio está programada en Python, con la interfaz gráfica hecha en PySide6.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></svg></div>
+          <h3>Whisper · API de Groq</h3>
+          <p>Un script de Whisper dentro de Barney envía tu voz a Groq, que la transcribe a texto en muy poco tiempo.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></div>
+          <h3>API de Claude</h3>
+          <p>La inteligencia artificial que entiende la orden y realiza las acciones en tu ordenador.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="wrap reveal">
+      <h2>Pruébalo en <em>tu ordenador</em></h2>
+      <a href="descargar.html" class="btn">Descargar Barney</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Barney · Proyecto intermodular SMR · Hecho con Python y PySide6</span>
+    <a href="#inicio">Volver arriba ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

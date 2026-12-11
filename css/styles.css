@@ -5,7 +5,8 @@
    2. Navegación             7. Novedades
    3. Hero                   8. Preguntas
    4. Secciones              9. Cierre y pie
-   5. Demo                  10. Animaciones y responsive
+   5. Demo                  10. Páginas interiores
+                            11. Animaciones y responsive
    ========================================================= */
 
 /* ---------- 1. Variables y base ---------- */
@@ -54,7 +55,7 @@ h3{font:600 1.05rem/1.4 var(--display);letter-spacing:-.01em}
 h1,h2,h3{text-wrap:balance}
 p{text-wrap:pretty}
 
-.btn{display:inline-block;background:var(--grad);color:#fff;padding:13px 24px;border-radius:8px;font-weight:500;font-size:.95rem;
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--grad);color:#fff;padding:13px 24px;border-radius:8px;font-weight:500;font-size:.95rem;
   box-shadow:0 8px 28px -8px rgba(100,110,255,.55);transition:transform .2s,box-shadow .2s,filter .2s}
 .btn:hover{transform:translateY(-1px);filter:brightness(1.12);box-shadow:0 12px 34px -8px rgba(110,120,255,.7)}
 .link{font-size:.95rem;border-bottom:1px solid var(--line);padding-bottom:2px;transition:border-color .2s,color .2s}
@@ -70,6 +71,12 @@ p{text-wrap:pretty}
 .menu a:hover{color:var(--text)}
 .menu .cta{color:var(--text);border:1px solid var(--line);padding:7px 16px;border-radius:8px;transition:border-color .2s,background .2s}
 .menu .cta:hover{border-color:var(--blue);background:rgba(79,124,255,.12)}
+.menu a[aria-current="page"]{color:var(--text)}
+/* Botón morado "Descargar" */
+.menu .download{display:inline-flex;align-items:center;gap:7px;color:#fff;font-weight:500;padding:7px 16px;border-radius:8px;
+  background:linear-gradient(135deg,#7c4dff,#a76bff);box-shadow:0 6px 20px -6px rgba(139,92,246,.75);transition:filter .2s,transform .2s,box-shadow .2s}
+.menu .download:hover{color:#fff;filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 10px 26px -6px rgba(139,92,246,.9)}
+.menu .download svg,.btn svg{width:16px;height:16px;flex:none}
 .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:40px;height:40px;cursor:pointer;position:relative}
 .menu-btn span,.menu-btn span::before,.menu-btn span::after{position:absolute;left:11px;width:16px;height:1.5px;background:var(--text);transition:transform .25s,top .25s,opacity .2s}
 .menu-btn span{top:19px}
@@ -199,7 +206,48 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 footer a{transition:color .2s}
 footer a:hover{color:var(--text)}
 
-/* ---------- 10. Animaciones y responsive ---------- */
+/* ---------- 10. Páginas interiores (Capacidades y Descargar) ---------- */
+.page-hero{padding:90px 0 80px;position:relative;border-bottom:1px solid var(--line)}
+.page-hero .label{color:var(--accent)}
+.page-hero h1{font:700 clamp(2.4rem,5.4vw,4.3rem)/1.06 var(--display);letter-spacing:-.04em;margin:16px 0 22px;max-width:16ch}
+.page-hero p{max-width:620px;color:var(--muted);font-size:1.12rem}
+.page-hero .actions{margin-top:34px}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cards.two{grid-template-columns:repeat(2,1fr)}
+.card{padding:26px 26px 28px;border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(160deg,rgba(139,92,246,.11),rgba(77,107,255,.04) 60%,transparent);transition:border-color .25s,transform .25s}
+.card:hover{border-color:rgba(169,150,255,.38);transform:translateY(-2px)}
+.ico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;margin-bottom:18px;color:var(--soft);
+  background:linear-gradient(135deg,rgba(77,107,255,.28),rgba(139,92,246,.28));border:1px solid rgba(169,150,255,.25)}
+.ico svg{width:20px;height:20px}
+.card h3{font-size:1.15rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.93rem}
+.try{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:.92rem}
+.try span{display:block;font:500 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+
+.checks{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+.checks li{padding:20px 0 20px 38px;border-bottom:1px solid var(--line);position:relative}
+.checks li::before{content:"";position:absolute;left:0;top:22px;width:22px;height:22px;border-radius:7px;
+  background:rgba(139,92,246,.2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9bfff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
+.checks b{display:block;font-weight:500;margin-bottom:2px}
+.checks span{color:var(--muted);font-size:.92rem}
+
+/* Tarjeta de descarga */
+.dl{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding:34px 36px;border-radius:18px;border:1px solid transparent;
+  background:
+    linear-gradient(var(--bg2),var(--bg2)) padding-box,
+    linear-gradient(140deg,rgba(124,77,255,.9),rgba(170,175,255,.12) 45%,rgba(77,107,255,.7)) border-box;
+  box-shadow:0 30px 70px -30px rgba(80,50,200,.55)}
+.dl img{width:76px;height:76px}
+.dl h2{font-size:clamp(1.5rem,2.6vw,1.9rem)}
+.dl .meta{font:500 .8rem var(--mono);color:var(--muted);margin-top:6px}
+.btn.big{padding:16px 30px;font-size:1.02rem;background:linear-gradient(135deg,#7c4dff,#a76bff);box-shadow:0 12px 34px -8px rgba(139,92,246,.75)}
+.btn[aria-disabled="true"]{opacity:.6;pointer-events:none;filter:saturate(.6);box-shadow:none}
+.dl-note{margin-top:18px;font-size:.9rem;color:var(--muted)}
+.more{margin-top:44px}
+
+/* ---------- 11. Animaciones y responsive ---------- */
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes float{50%{transform:translateY(-10px)}}
 @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(90,209,196,0)}}
@@ -214,6 +262,7 @@ footer a:hover{color:var(--text)}
     background:#10133a;border-bottom:1px solid var(--line);box-shadow:0 24px 40px -12px rgba(0,0,0,.7);font-size:1rem}
   .menu a{padding:14px 0;border-bottom:1px solid var(--line)}
   .menu .cta{margin-top:14px;text-align:center;border-bottom:1px solid var(--line)}
+  .menu .download{order:9;justify-content:center;margin-top:10px;padding:12px 16px;border-bottom:0}
   .js .menu:not(.open){display:none}
 
   section{padding:80px 0}
@@ -231,6 +280,9 @@ footer a:hover{color:var(--text)}
   .lib{grid-template-columns:1fr;gap:40px}
   .flow{grid-template-columns:1fr 1fr}
   .flow li::after{display:none}
+  .page-hero{padding:56px 0 60px}
+  .cards,.cards.two,.checks{grid-template-columns:1fr}
+  .dl{grid-template-columns:1fr;gap:18px;padding:28px 24px}
 }
 
 @media (prefers-reduced-motion:reduce){

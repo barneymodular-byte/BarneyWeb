@@ -9,11 +9,14 @@ Es una web estática (HTML, CSS y JavaScript sin dependencias): basta con abrir 
 ```
 BarneyWeb/
 ├── index.html          Página principal
+├── capacidades.html    Página de capacidades de Barney
+├── descargar.html      Página de descarga
 ├── css/
 │   └── styles.css      Todos los estilos (con índice por secciones)
 ├── js/
 │   ├── novedades.js    ← Aquí se añaden las actualizaciones
-│   └── main.js         Menú móvil, pestañas, filtros y animaciones
+│   ├── descarga.js     ← Aquí se pone el archivo de descarga
+│   └── main.js         Menú móvil, pestañas, filtros, descarga y animaciones
 └── img/
     ├── mascota.png     Ilustración de Barney (hero)
     ├── logo-512.png    Logo en alta resolución (original limpio)
@@ -31,6 +34,13 @@ BarneyWeb/
 3. Rellena `version`, `fecha` (AAAA-MM-DD), `tipo` (`nuevo`, `mejora`, `parche` o `bug`), `titulo` y `cambios`.
 
 La barra de "Última novedad", los contadores de los filtros y la fecha en español se actualizan solos.
+
+## Activar la descarga
+
+1. Sube el instalador de Barney: a una carpeta `descargas/` de esta web, o a GitHub Releases.
+2. En `js/descarga.js`, pon en `archivo` la ruta o URL del instalador. Si quieres, rellena también `version` y `tamano`.
+
+Mientras `archivo` esté vacío, el botón de la página Descargar muestra «Próximamente».
 
 ## Al publicar la web
 

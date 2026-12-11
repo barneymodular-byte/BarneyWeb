@@ -117,6 +117,20 @@
     if (latest && data[0]) latest.textContent = data[0].version + ' · ' + data[0].titulo + ' →';
   }
 
+  /* ---------- Botón de descarga (página Descargar) ---------- */
+  var dlBtn = document.getElementById('dl-btn');
+  var dl = window.DESCARGA || {};
+  if (dlBtn && dl.archivo) {
+    dlBtn.href = dl.archivo;
+    dlBtn.setAttribute('download', '');
+    dlBtn.removeAttribute('aria-disabled');
+    dlBtn.querySelector('span').textContent = 'Descargar' + (dl.version ? ' ' + dl.version : '');
+    var meta = document.getElementById('dl-meta');
+    if (meta) meta.textContent = ['Aplicación de escritorio', dl.version, dl.tamano].filter(Boolean).join(' · ');
+    var note = document.getElementById('dl-note');
+    if (note) note.textContent = 'Al terminar la descarga, abre el archivo y sigue los pasos de instalación de abajo.';
+  }
+
   /* ---------- Año del pie ---------- */
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
