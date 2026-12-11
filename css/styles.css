@@ -25,6 +25,8 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
+/* Toda la web al 90 % en ordenador (como el zoom del navegador). En móvil se queda al 100 %. */
+@media (min-width:821px){html{zoom:.9}}
 body{
   color:var(--text);font:400 1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;
   background:
