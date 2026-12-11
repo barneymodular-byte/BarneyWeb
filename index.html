@@ -5,19 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Barney · Controla tu ordenador con la voz</title>
 <meta name="description" content="Barney es un asistente de escritorio que se controla con voz, texto y gestos. Novedades y actualizaciones del proyecto.">
-<link rel="icon" href="logo.png">
+<meta name="theme-color" content="#08080a">
+
+<!-- Al compartir el enlace (WhatsApp, redes...) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Barney · Controla tu ordenador con la voz">
+<meta property="og:description" content="Un asistente de escritorio que se maneja con la voz, el texto o gestos de cámara.">
+<meta property="og:image" content="img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/logo-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="css/styles.css">
+
 <script>document.documentElement.classList.add('js')</script>
+<script src="js/novedades.js" defer></script>
+<script src="js/main.js" defer></script>
 </head>
 <body>
 
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
 <header class="nav">
   <div class="wrap">
-    <a href="#inicio" class="brand"><img src="logo.png" alt=""> Barney</a>
-    <nav>
+    <a href="#inicio" class="brand"><img src="img/logo-64.png" alt="" width="26" height="26"> Barney</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span></button>
+    <nav class="menu" id="menu" aria-label="Principal">
       <a href="#como">Cómo funciona</a>
       <a href="#capacidades">Capacidades</a>
       <a href="#faq">Preguntas</a>
@@ -31,8 +50,8 @@
   <a href="#novedades" id="latest">Consulta el registro de cambios →</a>
 </div></div>
 
-<main id="inicio">
-  <section class="hero">
+<main id="contenido">
+  <section class="hero" id="inicio">
     <div class="wrap hero-grid">
       <div>
         <span class="chip"><i></i> En desarrollo</span>
@@ -43,194 +62,161 @@
           <a href="#como" class="link">Cómo funciona ↓</a>
         </div>
       </div>
-      <div class="mark"><img src="logo.png" alt="Logo de Barney"></div>
+      <div class="mascot">
+        <img src="img/mascota.png" width="960" height="640" alt="Barney, un pequeño robot azul que sonríe y sostiene una tarjeta con su logo" fetchpriority="high">
+      </div>
     </div>
   </section>
 
-  <!-- 01 CÓMO FUNCIONA -->
+  <!-- 01 · CÓMO FUNCIONA -->
   <section id="como">
     <div class="wrap">
       <div class="head reveal">
         <span class="label">01 — Cómo funciona</span>
         <div>
-          <h2>Dilo como se lo dirías a una persona</h2>
+          <h2>Dilo como se lo dirías <em>a una persona</em></h2>
           <p>Barney entiende la instrucción, la envía a la IA de Claude y ejecuta la tarea en tu equipo, con los permisos que tú le des.</p>
         </div>
       </div>
 
-      <div class="demo reveal" id="demo">
-        <div class="tabs">
-          <button class="on" data-t="0">Leer las noticias</button>
-          <button data-t="1">Poner un vídeo</button>
-          <button data-t="2">Varias aplicaciones</button>
+      <div class="demo reveal">
+        <div class="tabs" role="tablist" aria-label="Ejemplos de uso" aria-orientation="vertical">
+          <button type="button" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true">Leer las noticias</button>
+          <button type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1">Poner un vídeo</button>
+          <button type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Varias aplicaciones</button>
         </div>
         <div>
-          <div class="panel on">
+          <div class="panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
             <span class="label">La conversación</span>
             <p class="say">«Barney, busca las noticias de hoy y léemelas en voz alta.»</p>
-            <ul class="steps">
+            <ol class="steps">
               <li><span>01</span>Transcribe lo que has dicho</li>
               <li><span>02</span>Envía la instrucción a Claude</li>
               <li><span>03</span>Busca las noticias en internet</li>
               <li><span>04</span>Te las lee en voz alta</li>
-            </ul>
+            </ol>
             <p class="result"><b>Resultado ·</b> escuchas el resumen sin tocar nada.</p>
           </div>
-          <div class="panel">
+          <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden>
             <span class="label">La conversación</span>
             <p class="say">«Barney, pon un vídeo de recetas fáciles.»</p>
-            <ul class="steps">
+            <ol class="steps">
               <li><span>01</span>Transcribe lo que has dicho</li>
               <li><span>02</span>Claude decide qué hay que abrir y buscar</li>
               <li><span>03</span>Barney abre el navegador y busca el vídeo</li>
-            </ul>
+            </ol>
             <p class="result"><b>Resultado ·</b> el vídeo se reproduce en pantalla.</p>
           </div>
-          <div class="panel">
+          <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
             <span class="label">La conversación</span>
             <p class="say">«Abre el navegador y el bloc de notas.»</p>
-            <ul class="steps">
+            <ol class="steps">
               <li><span>01</span>Transcribe lo que has dicho</li>
               <li><span>02</span>Claude lo divide en dos acciones</li>
               <li><span>03</span>Barney abre cada aplicación con tu permiso</li>
-            </ul>
+            </ol>
             <p class="result"><b>Resultado ·</b> las dos aplicaciones abiertas a la vez.</p>
           </div>
         </div>
-        <div class="foot">Ejemplos del tipo de tareas para las que se está diseñando Barney.</div>
+        <p class="foot">Ejemplos del tipo de tareas para las que se está diseñando Barney.</p>
       </div>
     </div>
   </section>
 
-  <!-- 02 CAPACIDADES -->
+  <!-- 02 · CAPACIDADES -->
   <section id="capacidades">
     <div class="wrap">
       <div class="head reveal">
         <span class="label">02 — Capacidades</span>
-        <div><h2>Pensado para todo el mundo</h2>
-        <p>Desde adolescentes hasta personas mayores. Cada uno elige cómo hablar con Barney.</p></div>
+        <div>
+          <h2>Pensado para <em>todo el mundo</em></h2>
+          <p>Desde adolescentes hasta personas mayores. Cada uno elige cómo hablar con Barney.</p>
+        </div>
       </div>
       <div class="lib reveal">
-        <div><h3>Cómo le hablas</h3><ul>
-          <li><b>Voz</b><span>Usa el micrófono y habla con normalidad.</span></li>
-          <li><b>Texto</b><span>Escribe cuando no puedas o no quieras hablar.</span></li>
-          <li><b>Gestos</b><span>Controla el equipo con la cámara.</span></li>
-        </ul></div>
-        <div><h3>Qué puede hacer</h3><ul>
-          <li><b>Buscar y leer</b><span>Noticias, información y archivos.</span></li>
-          <li><b>Abrir y manejar</b><span>Varias aplicaciones a la vez.</span></li>
-          <li><b>Escribir</b><span>Redactar y dictar texto.</span></li>
-        </ul></div>
-        <div><h3>Control y seguridad</h3><ul>
-          <li><b>Tú das los permisos</b><span>Barney solo accede a lo que autorices.</span></li>
-          <li><b>Confirmación por voz</b><span>Las acciones peligrosas piden tu visto bueno.</span></li>
-          <li><b>Sin administrador</b><span>Funciona sin permisos de administrador.</span></li>
-        </ul></div>
+        <div>
+          <h3>Cómo le hablas</h3>
+          <ul>
+            <li><b>Voz</b><span>Usa el micrófono y habla con normalidad.</span></li>
+            <li><b>Texto</b><span>Escribe cuando no puedas o no quieras hablar.</span></li>
+            <li><b>Gestos</b><span>Controla el equipo con la cámara.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Qué puede hacer</h3>
+          <ul>
+            <li><b>Buscar y leer</b><span>Noticias, información y archivos.</span></li>
+            <li><b>Abrir y manejar</b><span>Varias aplicaciones a la vez.</span></li>
+            <li><b>Escribir</b><span>Redactar y dictar texto.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Control y seguridad</h3>
+          <ul>
+            <li><b>Tú das los permisos</b><span>Barney solo accede a lo que autorices.</span></li>
+            <li><b>Confirmación por voz</b><span>Las acciones peligrosas piden tu visto bueno.</span></li>
+            <li><b>Sin administrador</b><span>Funciona sin permisos de administrador.</span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 03 NOVEDADES -->
+  <!-- 03 · NOVEDADES (las entradas se editan en js/novedades.js) -->
   <section id="novedades">
     <div class="wrap">
       <div class="head reveal">
         <span class="label">03 — Novedades</span>
-        <div><h2>Lo último de Barney</h2>
-        <p>Mejoras, parches y bugs corregidos a medida que avanza el desarrollo.</p></div>
+        <div>
+          <h2>Lo último <em>de Barney</em></h2>
+          <p>Mejoras, parches y bugs corregidos a medida que avanza el desarrollo.</p>
+        </div>
       </div>
 
-      <div class="filters" id="filters">
-        <button class="on" data-f="todo">Todo</button>
-        <button data-f="nuevo">Nuevo</button>
-        <button data-f="mejora">Mejoras</button>
-        <button data-f="parche">Parches</button>
-        <button data-f="bug">Bugs</button>
+      <div class="filters" id="filters" role="group" aria-label="Filtrar novedades">
+        <button type="button" data-f="todo" aria-pressed="true">Todo</button>
+        <button type="button" data-f="nuevo" aria-pressed="false">Nuevo</button>
+        <button type="button" data-f="mejora" aria-pressed="false">Mejoras</button>
+        <button type="button" data-f="parche" aria-pressed="false">Parches</button>
+        <button type="button" data-f="bug" aria-pressed="false">Bugs</button>
       </div>
 
       <div id="log">
-        <!-- ▼▼ COPIA ESTE BLOQUE PARA CADA ACTUALIZACIÓN (la más reciente, arriba) ▼▼ -->
-        <article class="entry" data-type="parche">
-          <div class="side"><span class="ver">v0.1.1</span><time>Fecha de ejemplo</time></div>
-          <div>
-            <span class="tag parche">Parche</span>
-            <h3>Título de la actualización</h3>
-            <ul>
-              <li>Ejemplo: corregido un fallo al cerrar la ventana principal.</li>
-              <li>Ejemplo: la clave de la API ya no aparece en los registros.</li>
-            </ul>
-          </div>
-        </article>
-        <!-- ▲▲ FIN DEL BLOQUE ▲▲ -->
-
-        <article class="entry" data-type="bug">
-          <div class="side"><span class="ver">v0.1.0</span><time>Fecha de ejemplo</time></div>
-          <div>
-            <span class="tag bug">Bug</span>
-            <h3>Transcripción cortada</h3>
-            <ul><li>Ejemplo: la voz se cortaba al hablar muy deprisa.</li></ul>
-          </div>
-        </article>
-
-        <article class="entry" data-type="nuevo">
-          <div class="side"><span class="ver">v0.1.0</span><time>Fecha de ejemplo</time></div>
-          <div>
-            <span class="tag nuevo">Nuevo</span>
-            <h3>Primera versión</h3>
-            <ul><li>Ejemplo: conversación por texto con Claude.</li></ul>
-          </div>
-        </article>
+        <p class="empty">Activa JavaScript para ver el registro de novedades.</p>
       </div>
-      <p class="note">Las entradas son de ejemplo: sustitúyelas por las vuestras copiando el bloque marcado.</p>
     </div>
   </section>
 
-  <!-- FAQ -->
+  <!-- 04 · PREGUNTAS -->
   <section id="faq">
     <div class="wrap">
       <div class="head reveal">
         <span class="label">04 — Preguntas</span>
-        <h2>Lo que quizá te preguntes</h2>
+        <h2>Lo que quizá <em>te preguntes</em></h2>
       </div>
       <div class="faq reveal">
         <details><summary>¿Qué es Barney?</summary><p>Un asistente de escritorio creado como proyecto intermodular de SMR. Controla el ordenador mediante voz, texto y gestos.</p></details>
         <details><summary>¿Necesita internet?</summary><p>Sí. Barney usa la API de Claude como motor de inteligencia artificial, así que las instrucciones se procesan online.</p></details>
         <details><summary>¿Es seguro?</summary><p>Barney solo actúa con los permisos que le das, no usa privilegios de administrador y pide confirmación por voz antes de acciones peligrosas. La clave de la API nunca va dentro del código.</p></details>
-        <details><summary>¿Está terminado?</summary><p>No, está en desarrollo. Cada avance se publica en el registro de novedades de arriba.</p></details>
+        <details><summary>¿Está terminado?</summary><p>No, está en desarrollo. Cada avance se publica en el <a class="link" href="#novedades">registro de novedades</a>.</p></details>
       </div>
     </div>
   </section>
 
   <section class="end">
     <div class="wrap reveal">
-      <h2>Sigue la evolución de Barney</h2>
+      <h2>Sigue la evolución <em>de Barney</em></h2>
       <a href="#novedades" class="btn">Ver novedades</a>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap">
-  <span>© 2026 Barney</span><span>Proyecto intermodular · SMR</span>
-</div></footer>
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Barney · Proyecto intermodular SMR</span>
+    <a href="#inicio">Volver arriba ↑</a>
+  </div>
+</footer>
 
-<script>
-// Pestañas de la demo
-const tabs=document.querySelectorAll('.tabs button'),panels=document.querySelectorAll('.panel');
-tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.classList.remove('on'));panels.forEach(p=>p.classList.remove('on'));
-  b.classList.add('on');panels[b.dataset.t].classList.add('on')});
-
-// Filtro del registro de cambios
-const fb=document.querySelectorAll('#filters button'),en=document.querySelectorAll('.entry');
-fb.forEach(b=>b.onclick=()=>{fb.forEach(x=>x.classList.remove('on'));b.classList.add('on');
-  en.forEach(e=>e.classList.toggle('hide',b.dataset.f!=='todo'&&e.dataset.type!==b.dataset.f))});
-
-// "Última novedad" se rellena sola con la primera entrada del registro
-const first=en[0];
-if(first)document.getElementById('latest').textContent=
-  first.querySelector('.ver').textContent+' · '+first.querySelector('h3').textContent+' →';
-
-// Aparición suave al hacer scroll
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-</script>
 </body>
 </html>
