@@ -12,7 +12,7 @@
    ========================================================= */
 
 window.DESCARGA = {
-  archivo: "",
+  archivo: "descargas/Barney_Setup.exe",
   version: "",   // p. ej. "v0.1.0"
-  tamano:  ""    // p. ej. "85 MB"
+  tamano:  "35 MB"
 };

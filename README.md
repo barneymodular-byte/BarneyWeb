@@ -11,6 +11,8 @@ BarneyWeb/
 ├── index.html          Página principal
 ├── capacidades.html    Página de capacidades de Barney
 ├── descargar.html      Página de descarga
+├── descargas/
+│   └── Barney_Setup.exe  Instalador de Barney (el que descarga el botón)
 ├── css/
 │   └── styles.css      Todos los estilos (con índice por secciones)
 ├── js/
@@ -41,6 +43,8 @@ La página de novedades se ha quitado de momento. Se conservan sin usar, para cu
 2. En `js/descarga.js`, pon en `archivo` la ruta o URL del instalador. Si quieres, rellena también `version` y `tamano`.
 
 Mientras `archivo` esté vacío, el botón de la página Descargar muestra «Próximamente».
+
+Para publicar una versión nueva del instalador, sustituye `descargas/Barney_Setup.exe` por el nuevo con el mismo nombre. Si cambia el tamaño, actualiza `tamano` en `js/descarga.js` y el texto `dl-meta` de `descargar.html`.
 
 ## Al publicar la web
 

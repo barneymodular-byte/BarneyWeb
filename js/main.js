@@ -126,9 +126,9 @@
     dlBtn.removeAttribute('aria-disabled');
     dlBtn.querySelector('span').textContent = 'Descargar' + (dl.version ? ' ' + dl.version : '');
     var meta = document.getElementById('dl-meta');
-    if (meta) meta.textContent = ['Aplicación de escritorio', dl.version, dl.tamano].filter(Boolean).join(' · ');
+    if (meta) meta.textContent = ['Aplicación de escritorio', 'Windows 11', dl.version, dl.tamano].filter(Boolean).join(' · ');
     var note = document.getElementById('dl-note');
-    if (note) note.textContent = 'Al terminar la descarga, abre el archivo y sigue los pasos de instalación de abajo.';
+    if (note) note.textContent = 'Al terminar la descarga, abre ' + dl.archivo.split('/').pop() + ' y sigue los pasos de instalación de abajo.';
   }
 
   /* ---------- Año del pie ---------- */
