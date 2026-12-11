@@ -179,7 +179,7 @@
           <ul>
             <li><b>Tú das los permisos</b><span>Antes de usarlo decides a qué accede; Barney no va más allá.</span></li>
             <li><b>Confirmación por voz</b><span>Las acciones peligrosas piden tu visto bueno.</span></li>
-            <li><b>Sin administrador</b><span>Funciona sin permisos de administrador.</span></li>
+            <li><b>Claves protegidas</b><span>Las claves de las API nunca van dentro del código.</span></li>
           </ul>
         </div>
       </div>
@@ -222,9 +222,9 @@
       <div class="faq reveal">
         <details><summary>¿Qué es Barney?</summary><p>Un asistente de escritorio creado como proyecto intermodular de SMR. Controla el ordenador mediante voz, texto y gestos.</p></details>
         <details><summary>¿Con qué está hecho?</summary><p>Es una aplicación de escritorio programada en Python, con la interfaz hecha en PySide6. Un script de Whisper incluido en la aplicación envía tu voz a la API de Groq, que la transcribe; después, las órdenes las interpreta y ejecuta la API de Claude.</p></details>
-        <details><summary>¿Qué permisos necesita?</summary><p>Antes de usar Barney tienes que darle los permisos que necesite para trabajar en tu equipo. Solo podrá hacer lo que le hayas permitido, y nunca usa permisos de administrador.</p></details>
+        <details><summary>¿Qué permisos necesita?</summary><p>Antes de usar Barney tienes que darle los permisos que necesite para trabajar en tu equipo. Necesita permisos de administrador para poder actuar en el equipo, y solo podrá hacer lo que le hayas permitido.</p></details>
         <details><summary>¿Necesita internet?</summary><p>Sí. La transcripción de la voz (Whisper, mediante la API de Groq) y la inteligencia artificial que ejecuta las órdenes (la API de Claude) funcionan online.</p></details>
-        <details><summary>¿Es seguro?</summary><p>Barney solo actúa con los permisos que le das, no usa privilegios de administrador y pide confirmación por voz antes de acciones peligrosas. Las claves de las API nunca van dentro del código.</p></details>
+        <details><summary>¿Es seguro?</summary><p>Barney solo actúa con los permisos que le das y pide confirmación por voz antes de acciones peligrosas. Las claves de las API nunca van dentro del código.</p></details>
         <details><summary>¿Está terminado?</summary><p>No, está en desarrollo. Cada avance se publica en el <a class="link" href="#novedades">registro de novedades</a>.</p></details>
       </div>
     </div>
