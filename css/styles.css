@@ -184,6 +184,7 @@ section{padding:110px 0;border-bottom:1px solid var(--line)}
 .entry li{color:var(--muted);font-size:.95rem;padding:3px 0 3px 18px;position:relative}
 .entry li::before{content:"–";position:absolute;left:0}
 .empty{padding:36px 0;color:var(--muted);font-size:.95rem}
+.changelog{padding-top:60px}
 
 /* ---------- 8. Preguntas ---------- */
 .faq details{border-bottom:1px solid var(--line)}
