@@ -75,9 +75,32 @@
         <span class="label">01 — Cómo funciona</span>
         <div>
           <h2>Dilo como se lo dirías <em>a una persona</em></h2>
-          <p>Barney entiende la instrucción, la envía a la IA de Claude y ejecuta la tarea en tu equipo, con los permisos que tú le des.</p>
+          <p>Barney es una aplicación de escritorio. Tu voz se transcribe con Whisper y la API de Claude se encarga de entender la orden y hacer la tarea en tu equipo, siempre dentro de los permisos que le hayas dado.</p>
         </div>
       </div>
+
+      <ol class="flow reveal" aria-label="Proceso de Barney">
+        <li>
+          <span class="n">01</span>
+          <h3>Das los permisos</h3>
+          <p>Antes de empezar, decides a qué puede acceder la aplicación de Barney.</p>
+        </li>
+        <li>
+          <span class="n">02</span>
+          <h3>Le hablas</h3>
+          <p>Le dices lo que necesitas a Barney, como se lo dirías a una persona.</p>
+        </li>
+        <li>
+          <span class="n">03</span>
+          <h3>Whisper transcribe</h3>
+          <p>Tu voz pasa a Whisper, que la convierte en texto a través de la API de Groq.</p>
+        </li>
+        <li>
+          <span class="n">04</span>
+          <h3>Claude actúa</h3>
+          <p>El texto llega a la API de Claude, que interpreta la orden y realiza la acción.</p>
+        </li>
+      </ol>
 
       <div class="demo reveal">
         <div class="tabs" role="tablist" aria-label="Ejemplos de uso" aria-orientation="vertical">
@@ -90,10 +113,10 @@
             <span class="label">La conversación</span>
             <p class="say">«Barney, busca las noticias de hoy y léemelas en voz alta.»</p>
             <ol class="steps">
-              <li><span>01</span>Transcribe lo que has dicho</li>
-              <li><span>02</span>Envía la instrucción a Claude</li>
-              <li><span>03</span>Busca las noticias en internet</li>
-              <li><span>04</span>Te las lee en voz alta</li>
+              <li><span>01</span>Whisper transcribe tu voz mediante la API de Groq</li>
+              <li><span>02</span>El texto se envía a la API de Claude</li>
+              <li><span>03</span>Claude busca las noticias en internet</li>
+              <li><span>04</span>Barney te las lee en voz alta</li>
             </ol>
             <p class="result"><b>Resultado ·</b> escuchas el resumen sin tocar nada.</p>
           </div>
@@ -101,9 +124,9 @@
             <span class="label">La conversación</span>
             <p class="say">«Barney, pon un vídeo de recetas fáciles.»</p>
             <ol class="steps">
-              <li><span>01</span>Transcribe lo que has dicho</li>
+              <li><span>01</span>Whisper transcribe tu voz mediante la API de Groq</li>
               <li><span>02</span>Claude decide qué hay que abrir y buscar</li>
-              <li><span>03</span>Barney abre el navegador y busca el vídeo</li>
+              <li><span>03</span>Claude abre el navegador y busca el vídeo</li>
             </ol>
             <p class="result"><b>Resultado ·</b> el vídeo se reproduce en pantalla.</p>
           </div>
@@ -111,9 +134,9 @@
             <span class="label">La conversación</span>
             <p class="say">«Abre el navegador y el bloc de notas.»</p>
             <ol class="steps">
-              <li><span>01</span>Transcribe lo que has dicho</li>
+              <li><span>01</span>Whisper transcribe tu voz mediante la API de Groq</li>
               <li><span>02</span>Claude lo divide en dos acciones</li>
-              <li><span>03</span>Barney abre cada aplicación con tu permiso</li>
+              <li><span>03</span>Claude abre cada aplicación, con los permisos que le diste</li>
             </ol>
             <p class="result"><b>Resultado ·</b> las dos aplicaciones abiertas a la vez.</p>
           </div>
@@ -153,7 +176,7 @@
         <div>
           <h3>Control y seguridad</h3>
           <ul>
-            <li><b>Tú das los permisos</b><span>Barney solo accede a lo que autorices.</span></li>
+            <li><b>Tú das los permisos</b><span>Antes de usarlo decides a qué accede; Barney no va más allá.</span></li>
             <li><b>Confirmación por voz</b><span>Las acciones peligrosas piden tu visto bueno.</span></li>
             <li><b>Sin administrador</b><span>Funciona sin permisos de administrador.</span></li>
           </ul>
@@ -196,8 +219,10 @@
       </div>
       <div class="faq reveal">
         <details><summary>¿Qué es Barney?</summary><p>Un asistente de escritorio creado como proyecto intermodular de SMR. Controla el ordenador mediante voz, texto y gestos.</p></details>
-        <details><summary>¿Necesita internet?</summary><p>Sí. Barney usa la API de Claude como motor de inteligencia artificial, así que las instrucciones se procesan online.</p></details>
-        <details><summary>¿Es seguro?</summary><p>Barney solo actúa con los permisos que le das, no usa privilegios de administrador y pide confirmación por voz antes de acciones peligrosas. La clave de la API nunca va dentro del código.</p></details>
+        <details><summary>¿Con qué está hecho?</summary><p>Es una aplicación de escritorio programada en Python, con la interfaz hecha en PySide6. La voz se transcribe con Whisper a través de la API de Groq, y las órdenes las interpreta y ejecuta la API de Claude.</p></details>
+        <details><summary>¿Qué permisos necesita?</summary><p>Antes de usar Barney tienes que darle los permisos que necesite para trabajar en tu equipo. Solo podrá hacer lo que le hayas permitido, y nunca usa permisos de administrador.</p></details>
+        <details><summary>¿Necesita internet?</summary><p>Sí. La transcripción de la voz (Whisper, mediante la API de Groq) y la inteligencia artificial que ejecuta las órdenes (la API de Claude) funcionan online.</p></details>
+        <details><summary>¿Es seguro?</summary><p>Barney solo actúa con los permisos que le das, no usa privilegios de administrador y pide confirmación por voz antes de acciones peligrosas. Las claves de las API nunca van dentro del código.</p></details>
         <details><summary>¿Está terminado?</summary><p>No, está en desarrollo. Cada avance se publica en el <a class="link" href="#novedades">registro de novedades</a>.</p></details>
       </div>
     </div>
@@ -213,7 +238,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© <span id="year">2026</span> Barney · Proyecto intermodular SMR</span>
+    <span>© <span id="year">2026</span> Barney · Proyecto intermodular SMR · Hecho con Python y PySide6</span>
     <a href="#inicio">Volver arriba ↑</a>
   </div>
 </footer>

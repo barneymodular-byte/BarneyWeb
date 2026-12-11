@@ -107,6 +107,15 @@ section{padding:110px 0;border-bottom:1px solid var(--line)}
 .head p{max-width:520px;color:var(--muted);margin-top:18px}
 .head .label::before{content:"";display:inline-block;width:6px;height:6px;border-radius:2px;margin-right:10px;background:var(--grad);vertical-align:1px}
 
+/* Flujo: permisos → voz → Whisper → Claude */
+.flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:48px;counter-reset:none}
+.flow li{position:relative;padding:22px 22px 24px;border:1px solid var(--line);border-radius:12px;
+  background:linear-gradient(160deg,rgba(139,92,246,.10),rgba(77,107,255,.04) 60%,transparent)}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:24px;z-index:1;color:var(--accent);font-size:.9rem}
+.flow .n{font:500 .75rem var(--mono);color:var(--accent)}
+.flow h3{margin:8px 0 6px}
+.flow p{color:var(--muted);font-size:.9rem;line-height:1.55}
+
 /* ---------- 5. Demo conversación → resultado ---------- */
 .demo{display:grid;grid-template-columns:240px 1fr;border-radius:14px;overflow:hidden;position:relative;border:1px solid transparent;
   background:
@@ -220,6 +229,8 @@ footer a:hover{color:var(--text)}
   .panel{padding:28px 22px}
   .foot{grid-column:1;padding:14px 22px}
   .lib{grid-template-columns:1fr;gap:40px}
+  .flow{grid-template-columns:1fr 1fr}
+  .flow li::after{display:none}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -227,3 +238,5 @@ footer a:hover{color:var(--text)}
   .js .reveal{opacity:1;transform:none;transition:none}
   .panel:not([hidden]),.mascot img,.chip i{animation:none}
 }
+
+@media (max-width:480px){.flow{grid-template-columns:1fr}}
