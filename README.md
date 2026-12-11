@@ -1,6 +1,6 @@
 # Barney · Web del proyecto
 
-Web de presentación y registro de novedades de **Barney**, un asistente de escritorio que se controla con la voz, el texto o gestos de cámara (proyecto intermodular de SMR).
+Web de presentación de **Barney**, un asistente de escritorio que se controla con la voz, el texto o gestos de cámara (proyecto intermodular de SMR).
 
 Es una web estática (HTML, CSS y JavaScript sin dependencias): basta con abrir `index.html` en el navegador.
 
@@ -14,9 +14,9 @@ BarneyWeb/
 ├── css/
 │   └── styles.css      Todos los estilos (con índice por secciones)
 ├── js/
-│   ├── novedades.js    ← Aquí se añaden las actualizaciones
+│   ├── novedades.js    Entradas de novedades (sin usar todavía, ver abajo)
 │   ├── descarga.js     ← Aquí se pone el archivo de descarga
-│   └── main.js         Menú móvil, pestañas, filtros, descarga y animaciones
+│   └── main.js         Menú móvil, pestañas, descarga y animaciones
 └── img/
     ├── mascota.png     Ilustración de Barney (hero)
     ├── logo-512.png    Logo en alta resolución (original limpio)
@@ -27,13 +27,14 @@ BarneyWeb/
     └── og-image.jpg    Imagen que se ve al compartir el enlace
 ```
 
-## Publicar una novedad
+## Novedades (pendiente)
 
-1. Abre `js/novedades.js`.
-2. Copia la plantilla del comentario y pégala **al principio** de la lista `window.NOVEDADES`.
-3. Rellena `version`, `fecha` (AAAA-MM-DD), `tipo` (`nuevo`, `mejora`, `parche` o `bug`), `titulo` y `cambios`.
+La sección de novedades se ha quitado de la portada: tendrá su propia página más adelante.
+Mientras tanto se conservan sin usar:
 
-La barra de "Última novedad", los contadores de los filtros y la fecha en español se actualizan solos.
+- `js/novedades.js`: las entradas, con su plantilla.
+- En `js/main.js`, el código que las pinta con filtros. Se activa solo en una página que tenga `id="log"` y `id="filters"`.
+- En `css/styles.css`, los estilos de la sección 7 (Novedades).
 
 ## Activar la descarga
 

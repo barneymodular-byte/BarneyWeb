@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Barney · Controla tu ordenador con la voz</title>
-<meta name="description" content="Barney es un asistente de escritorio que se controla con voz, texto y gestos. Novedades y actualizaciones del proyecto.">
+<meta name="description" content="Barney es un asistente de escritorio que se controla con voz, texto y gestos.">
 <meta name="theme-color" content="#0d1030">
 
 <!-- Al compartir el enlace (WhatsApp, redes...) -->
@@ -25,7 +25,6 @@
 <link rel="stylesheet" href="css/styles.css">
 
 <script>document.documentElement.classList.add('js')</script>
-<script src="js/novedades.js" defer></script>
 <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -41,15 +40,9 @@
       <a href="#como">Cómo funciona</a>
       <a href="capacidades.html">Capacidades</a>
       <a href="#faq">Preguntas</a>
-      <a href="#novedades" class="cta">Novedades</a>
     </nav>
   </div>
 </header>
-
-<div class="news"><div class="wrap">
-  <span class="label">Última novedad</span>
-  <a href="#novedades" id="latest">Consulta el registro de cambios →</a>
-</div></div>
 
 <main id="contenido">
   <section class="hero" id="inicio">
@@ -59,7 +52,7 @@
         <h1>Tu ordenador, <em>sin teclado ni ratón.</em></h1>
         <p>Barney es un asistente de escritorio que se maneja con la voz, el texto o gestos de cámara. Le dices lo que necesitas y lo hace.</p>
         <div class="actions">
-          <a href="#novedades" class="btn">Ver novedades</a>
+          <a href="descargar.html" class="btn">Descargar Barney</a>
           <a href="#como" class="link">Cómo funciona ↓</a>
         </div>
       </div>
@@ -187,36 +180,11 @@
     </div>
   </section>
 
-  <!-- 03 · NOVEDADES (las entradas se editan en js/novedades.js) -->
-  <section id="novedades">
-    <div class="wrap">
-      <div class="head reveal">
-        <span class="label">03 — Novedades</span>
-        <div>
-          <h2>Lo último <em>de Barney</em></h2>
-          <p>Mejoras, parches y bugs corregidos a medida que avanza el desarrollo.</p>
-        </div>
-      </div>
-
-      <div class="filters" id="filters" role="group" aria-label="Filtrar novedades">
-        <button type="button" data-f="todo" aria-pressed="true">Todo</button>
-        <button type="button" data-f="nuevo" aria-pressed="false">Nuevo</button>
-        <button type="button" data-f="mejora" aria-pressed="false">Mejoras</button>
-        <button type="button" data-f="parche" aria-pressed="false">Parches</button>
-        <button type="button" data-f="bug" aria-pressed="false">Bugs</button>
-      </div>
-
-      <div id="log">
-        <p class="empty">Activa JavaScript para ver el registro de novedades.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 · PREGUNTAS -->
+  <!-- 03 · PREGUNTAS -->
   <section id="faq">
     <div class="wrap">
       <div class="head reveal">
-        <span class="label">04 — Preguntas</span>
+        <span class="label">03 — Preguntas</span>
         <h2>Lo que quizá <em>te preguntes</em></h2>
       </div>
       <div class="faq reveal">
@@ -225,15 +193,15 @@
         <details><summary>¿Qué permisos necesita?</summary><p>Antes de usar Barney tienes que darle los permisos que necesite para trabajar en tu equipo. Necesita permisos de administrador para poder actuar en el equipo, y solo podrá hacer lo que le hayas permitido.</p></details>
         <details><summary>¿Necesita internet?</summary><p>Sí. La transcripción de la voz (Whisper, mediante la API de Groq) y la inteligencia artificial que ejecuta las órdenes (la API de Claude) funcionan online.</p></details>
         <details><summary>¿Es seguro?</summary><p>Barney solo actúa con los permisos que le das y pide confirmación por voz antes de acciones peligrosas. Las claves de las API nunca van dentro del código.</p></details>
-        <details><summary>¿Está terminado?</summary><p>No, está en desarrollo. Cada avance se publica en el <a class="link" href="#novedades">registro de novedades</a>.</p></details>
+        <details><summary>¿Está terminado?</summary><p>No, está en desarrollo. Seguimos añadiendo mejoras y corrigiendo fallos en cada versión.</p></details>
       </div>
     </div>
   </section>
 
   <section class="end">
     <div class="wrap reveal">
-      <h2>Sigue la evolución <em>de Barney</em></h2>
-      <a href="#novedades" class="btn">Ver novedades</a>
+      <h2>Lleva a Barney <em>a tu escritorio</em></h2>
+      <a href="descargar.html" class="btn">Descargar Barney</a>
     </div>
   </section>
 </main>
