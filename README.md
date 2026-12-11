@@ -11,11 +11,10 @@ BarneyWeb/
 ├── index.html          Página principal
 ├── capacidades.html    Página de capacidades de Barney
 ├── descargar.html      Página de descarga
-├── novedades.html      Registro de novedades
 ├── css/
 │   └── styles.css      Todos los estilos (con índice por secciones)
 ├── js/
-│   ├── novedades.js    ← Aquí se añaden las novedades
+│   ├── novedades.js    Entradas de novedades (sin usar todavía, ver abajo)
 │   ├── descarga.js     ← Aquí se pone el archivo de descarga
 │   └── main.js         Menú móvil, pestañas, novedades, descarga y animaciones
 └── img/
@@ -28,14 +27,13 @@ BarneyWeb/
     └── og-image.jpg    Imagen que se ve al compartir el enlace
 ```
 
-## Publicar una novedad
+## Novedades (pendiente)
 
-Las novedades tienen su propia página, `novedades.html`, y se escriben en `js/novedades.js`:
+La página de novedades se ha quitado de momento. Se conservan sin usar, para cuando se vuelva a hacer:
 
-1. Copia la plantilla del comentario y pégala **al principio** de la lista `window.NOVEDADES`.
-2. Rellena `version`, `fecha` (AAAA-MM-DD), `tipo` (`nuevo`, `mejora`, `parche` o `bug`), `titulo` y `cambios`.
-
-Los contadores de los filtros y la fecha en español se actualizan solos.
+- `js/novedades.js`: las entradas, con su plantilla.
+- En `js/main.js`, el código que las pinta con filtros. Se activa en cualquier página que tenga `id="log"` y `id="filters"`.
+- En `css/styles.css`, los estilos de la sección 7 (Novedades).
 
 ## Activar la descarga
 
